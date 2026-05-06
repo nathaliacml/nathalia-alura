@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f7fb; }
+section { background: #fff; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+form { display: grid; gap: 0.5rem; }
+input, textarea, select, button { padding: 0.6rem; font-size: 0.95rem; }
+button { background: #1f4fd6; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
