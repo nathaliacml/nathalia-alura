@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Clínico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <h1>Painel de Armazenamento Clínico</h1>
+
+  <section>
+    <h2>Cadastrar Médico (dados confidenciais)</h2>
+    <form action="/doctors" method="post">
+      <input name="full_name" placeholder="Nome completo" required />
+      <input name="crm" placeholder="CRM" required />
+      <input name="specialty" placeholder="Especialidade" required />
+      <input name="phone" placeholder="Telefone" required />
+      <input type="email" name="email" placeholder="E-mail" required />
+      <textarea name="notes" placeholder="Observações"></textarea>
+      <button type="submit">Salvar médico</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Nova Agenda (calendário)</h2>
+    <form action="/events" method="post">
+      <input name="title" placeholder="Título da consulta" required />
+      <input name="description" placeholder="Descrição" />
+      <input type="datetime-local" name="start_at" required />
+      <input type="datetime-local" name="end_at" required />
+      <select name="doctor_id" required>
+        <option value="">Selecione o médico</option>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.id }}">{{ doctor.full_name }} ({{ doctor.specialty }})</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Salvar agenda</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Criar nova opção de armazenagem</h2>
+    <form action="/categories" method="post">
+      <input name="name" placeholder="Nome da categoria" required />
+      <input name="description" placeholder="Descrição" />
+      <button type="submit">Criar categoria</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Adicionar registro dinâmico</h2>
+    <form action="/records" method="post">
+      <input name="label" placeholder="Rótulo" required />
+      <select name="category_id" required>
+        <option value="">Selecione a categoria</option>
+        {% for category in categories %}
+        <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+      </select>
+      <textarea name="payload_json" placeholder='JSON: {"campo":"valor"}' required></textarea>
+      <button type="submit">Salvar registro</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Agendamentos</h2>
+    <ul>
+      {% for event in events %}
+      <li>{{ event.title }} - {{ event.doctor.full_name }} ({{ event.start_at }} até {{ event.end_at }})</li>
+      {% else %}
+      <li>Nenhum evento cadastrado.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Últimos registros dinâmicos</h2>
+    <ul>
+      {% for record in records %}
+      <li><strong>{{ record.category.name }}</strong> - {{ record.label }}: {{ record.payload }}</li>
+      {% else %}
+      <li>Nenhum registro cadastrado.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</body>
+</html>

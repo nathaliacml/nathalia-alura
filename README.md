@@ -17,3 +17,31 @@ https://www.cursoemvideo.com/
 https://www.origamid.com/
 
 https://alura.com.br/
+
+## Módulo Python + PostgreSQL (pgAdmin 4)
+
+Foi adicionado um módulo em Python (Flask + SQLAlchemy) para armazenar:
+- **Agendas** (modelo calendário de consultas);
+- **Dados confidenciais de médicos**;
+- **Categorias dinâmicas de armazenamento** (nova opção criada pela interface);
+- **Registros dinâmicos** em JSON por categoria.
+
+### Como usar
+
+1. Crie um banco no **pgAdmin 4** com nome `clinic_data`.
+2. Copie `.env.example` para `.env` e ajuste usuário/senha do PostgreSQL.
+3. Instale dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Inicialize as tabelas:
+   ```bash
+   cd app
+   flask --app app.py init-db
+   ```
+5. Rode a aplicação:
+   ```bash
+   flask --app app.py run
+   ```
+
+A interface web permite cadastrar médicos, eventos de agenda, categorias e registros flexíveis.
